@@ -221,3 +221,100 @@ h1, h2, h3, h4, h5, .brand-title {
     font-size: 1.5rem;
     margin-bottom: 1rem;
 }
+
+/* =========================================
+   NOTIFICACIONES NEXORA ERP
+========================================== */
+
+#contenedorNotificaciones {
+    z-index: 1090;
+}
+
+.toast-nexora {
+    width: 350px;
+    max-width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-top: 4px solid #14b8a6;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+/* Encabezado de la notificación */
+
+.toast-nexora .toast-header {
+    background-color: #ffffff;
+    color: #142c4c;
+    padding: 12px 15px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+/* Cuerpo de la notificación */
+
+.toast-nexora .toast-body {
+    color: #495057;
+    font-size: 14px;
+    padding: 15px;
+}
+
+/* Icono de la notificación */
+
+.toast-nexora .icono-notificacion {
+    font-size: 22px;
+    margin-right: 10px;
+}
+
+/* Notificación exitosa */
+
+.toast-exito {
+    border-top-color: #198754;
+}
+
+.toast-exito .icono-notificacion {
+    color: #198754;
+}
+
+/* Notificación de error */
+
+.toast-error {
+    border-top-color: #dc3545;
+}
+
+.toast-error .icono-notificacion {
+    color: #dc3545;
+}
+
+/* Notificación de advertencia */
+
+.toast-advertencia {
+    border-top-color: #ffc107;
+}
+
+.toast-advertencia .icono-notificacion {
+    color: #ffc107;
+}
+
+/* Notificación informativa */
+
+.toast-informacion {
+    border-top-color: #14b8a6;
+}
+
+.toast-informacion .icono-notificacion {
+    color: #14b8a6;
+}
+
+/* Diseño responsivo */
+
+@media (max-width: 576px) {
+
+    #contenedorNotificaciones {
+        width: 100%;
+    }
+
+    .toast-nexora {
+        width: 100%;
+    }
+
+}

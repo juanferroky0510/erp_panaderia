@@ -13,6 +13,15 @@ document.addEventListener("DOMContentLoaded", () => {
     //Convertir el JSON guardado a objeto JavaScript
     const usuario = JSON.parse(datosGuardados);
 
+    // Validar que el usuario tenga acceso al módulo
+if (!validarAccesoModulo(usuario.rol)) {
+
+    mostrarAccesoDenegado();
+
+    return;
+
+}
+
     //Aplicar visibilidad de menú según el rol
     aplicarPermisosMenu(usuario.rol);
 
@@ -122,5 +131,92 @@ function aplicarPermisosMenu(rol) {
             elemento.remove();
         }
     });
+
+}
+
+// VALIDAR ACCESO DIRECTO A LOS MÓDULOS
+
+function validarAccesoModulo(rol) {
+
+    // Obtener el nombre de la página actual
+    const paginaActual = window.location.pathname
+        .split("/")
+        .pop()
+        .toLowerCase();
+
+    // Normalizar el rol del usuario
+    const rolNormalizado = (rol || "")
+        .trim()
+        .toLowerCase();
+
+    // Permisos de acceso por página
+    const permisosPaginas = {
+
+        "capital_humano.html": [
+            "administrador",
+            "recursos humanos"
+        ]
+
+    };
+
+    // Verificar si la página tiene restricciones
+    if (permisosPaginas[paginaActual]) {
+
+        // Verificar si el usuario tiene permiso
+        if (!permisosPaginas[paginaActual]
+            .includes(rolNormalizado)) {
+
+            return false;
+
+        }
+
+    }
+
+    return true;
+
+}
+
+// MOSTRAR MODAL DE ACCESO DENEGADO
+
+function mostrarAccesoDenegado() {
+
+    const modalElemento = document.getElementById(
+        "modalAccesoDenegado"
+    );
+
+    const botonVolver = document.getElementById(
+        "btnVolverInicio"
+    );
+
+    // Verificar que exista el modal y Bootstrap
+    if (!modalElemento || !botonVolver ||
+        typeof bootstrap === "undefined") {
+
+        alert("No tienes permiso para acceder a este módulo.");
+
+        window.location.replace("inicio.html");
+
+        return;
+
+    }
+
+    // Crear el modal de Bootstrap
+    const modal = bootstrap.Modal.getOrCreateInstance(
+        modalElemento,
+        {
+            backdrop: "static",
+            keyboard: false
+        }
+    );
+
+    // Configurar el botón para regresar al inicio
+    botonVolver.addEventListener("click", () => {
+
+        window.location.replace("inicio.html");
+
+    }, { once: true });
+
+    // Mostrar el modal
+    modal.show();
 
 }

@@ -3,23 +3,42 @@ const API_BASE_ASISTENCIAS = "http://127.0.0.1:5000/api/capital-humano/asistenci
 let usuarioActual = null;
 
 document.addEventListener("DOMContentLoaded", () => {
+
     // 1. Verificar sesión activa en sessionStorage
-    const datosGuardados = sessionStorage.getItem("usuarioERP");
+const datosGuardados = sessionStorage.getItem("usuarioERP");
 
-    usuarioActual = JSON.parse(datosGuardados);
+if (!datosGuardados) {
+    window.location.href = "index.html";
+    return;
+}
 
-        //Validar rol autorizado para el módulo de Proveedores
-    const rolesPermitidos = ["administrador", "recursos humanos", "almacenista", "panadero"];
-    const rolUsuario = (usuarioActual.rol || "").trim().toLowerCase();
+usuarioActual = JSON.parse(datosGuardados);
 
-    if (!rolesPermitidos.includes(rolUsuario)) {
-        window.location.href = "inicio.html";
-        return;
-    }
+// 2. Validar rol autorizado para el módulo de Asistencias
+const rolesPermitidos = [
+    "administrador",
+    "recursos humanos",
+    "almacenista",
+    "panadero"
+];
 
-    // 4. Iniciar reloj en tiempo real
-    actualizarReloj();
-    setInterval(actualizarReloj, 1000);
+const rolUsuario = (usuarioActual.rol || "").trim().toLowerCase();
+
+if (!rolesPermitidos.includes(rolUsuario)) {
+    window.location.href = "inicio.html";
+    return;
+}
+
+// 3. Mostrar información del empleado en el reloj checador
+document.getElementById("lblEmpleadoCard").textContent =
+    usuarioActual.nombreCompleto || "Empleado";
+
+document.getElementById("lblInfoPuestoTurno").textContent =
+    `${usuarioActual.rol || "Sin puesto"} • ${usuarioActual.nombreTurno || "Sin turno"}`;
+
+// 4. Iniciar reloj en tiempo real
+actualizarReloj();
+setInterval(actualizarReloj, 1000);
 
     // 6. Contador de caracteres para observaciones (máx. 100 en BD)
     const txtObservaciones = document.getElementById("txtObservaciones");

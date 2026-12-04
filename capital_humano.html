@@ -1,0 +1,1165 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEXORA ERP | Capital Humano</title>
+
+    <link rel="icon" type="image/png" href="assets/imagenes/icon.png">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Estilos NEXORA -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+
+    <div class="d-flex">
+
+        <!-- =========================================
+             BARRA LATERAL (ESCRITORIO)
+        ========================================== -->
+
+        <aside class="sidebar d-none d-lg-flex flex-shrink-0">
+
+            <div class="sidebar-header d-flex align-items-center gap-2">
+
+                <img src="assets/imagenes/icon.png"
+                    alt="Logo NEXORA"
+                    width="34"
+                    height="34"
+                    style="object-fit: contain;">
+
+                <span class="brand-title fs-5 fw-bold text-white ms-1">
+                    NEXORA
+                </span>
+
+                <span class="badge-erp ms-1">ERP</span>
+
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="inicio.html" class="sidebar-link">
+                    <i class="bi bi-house-door"></i>
+                    <span>Inicio</span>
+                </a>
+
+                <a href="inventario.html" class="sidebar-link modulo-inventario d-none">
+                    <i class="bi bi-box-seam"></i>
+                    <span>Inventario</span>
+                </a>
+
+                <a href="produccion.html" class="sidebar-link modulo-produccion d-none">
+                    <i class="bi bi-gear-wide-connected"></i>
+                    <span>Producción</span>
+                </a>
+
+                <a href="capital_humano.html" class="sidebar-link active modulo-capitalhumano d-none">
+                    <i class="bi bi-people"></i>
+                    <span>Capital Humano</span>
+                </a>
+
+                <a href="kardex.html" class="sidebar-link modulo-kardex d-none">
+                    <i class="bi bi-journals"></i>
+                    <span>Kardex</span>
+                </a>
+
+                <a href="asistencias.html" class="sidebar-link modulo-asistencias d-none">
+                    <i class="bi bi-stopwatch"></i>
+                    <span>Asistencias</span>
+                </a>
+
+                <a href="proveedores.html" class="sidebar-link modulo-proveedor d-none">
+                    <i class="bi bi-truck"></i>
+                    <span>Proveedores</span>
+                </a>
+
+            </nav>
+
+            <!-- Cerrar sesión -->
+
+            <div class="sidebar-footer">
+
+                <button type="button" class="btn-logout btnCerrarSesion">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Cerrar sesión</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =========================================
+             BARRA LATERAL MÓVIL
+        ========================================== -->
+
+        <div class="offcanvas offcanvas-start text-white"
+            tabindex="-1"
+            id="menuMovil"
+            style="background-color: var(--nexora-navy); width: 265px;">
+
+            <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
+
+                <div class="d-flex align-items-center gap-2">
+
+                    <img src="assets/imagenes/icon.png"
+                        alt="Logo NEXORA"
+                        width="30"
+                        height="30"
+                        style="object-fit: contain;">
+
+                    <span class="brand-title fs-5 fw-bold">NEXORA</span>
+
+                    <span class="badge-erp">ERP</span>
+
+                </div>
+
+                <button type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="offcanvas"
+                    aria-label="Cerrar">
+                </button>
+
+            </div>
+
+            <div class="offcanvas-body d-flex flex-column p-0">
+
+                <nav class="sidebar-nav">
+
+                    <a href="inicio.html" class="sidebar-link">
+                        <i class="bi bi-house-door"></i>
+                        <span>Inicio</span>
+                    </a>
+
+                    <a href="inventario.html" class="sidebar-link modulo-inventario d-none">
+                        <i class="bi bi-box-seam"></i>
+                        <span>Inventario</span>
+                    </a>
+
+                    <a href="produccion.html" class="sidebar-link modulo-produccion d-none">
+                        <i class="bi bi-gear-wide-connected"></i>
+                        <span>Producción</span>
+                    </a>
+
+                    <a href="capital_humano.html" class="sidebar-link active modulo-capitalhumano d-none">
+                        <i class="bi bi-people"></i>
+                        <span>Capital Humano</span>
+                    </a>
+
+                    <a href="kardex.html" class="sidebar-link modulo-kardex d-none">
+                        <i class="bi bi-journals"></i>
+                        <span>Kardex</span>
+                    </a>
+
+                    <a href="asistencias.html" class="sidebar-link modulo-asistencias d-none">
+                        <i class="bi bi-stopwatch"></i>
+                        <span>Asistencias</span>
+                    </a>
+
+                    <a href="proveedores.html" class="sidebar-link modulo-proveedor d-none">
+                        <i class="bi bi-truck"></i>
+                        <span>Proveedores</span>
+                    </a>
+
+                </nav>
+
+                <div class="sidebar-footer">
+
+                    <button type="button" class="btn-logout btnCerrarSesion">
+                        <i class="bi bi-box-arrow-left"></i>
+                        <span>Cerrar sesión</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================================
+             CONTENIDO PRINCIPAL
+        ========================================== -->
+
+        <div class="flex-grow-1 d-flex flex-column min-vh-100"
+            style="min-width: 0;">
+
+            <!-- Barra superior -->
+
+            <header class="topbar d-flex justify-content-between align-items-center">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <!-- Botón menú móvil -->
+
+                    <button class="btn btn-outline-secondary d-lg-none"
+                        type="button"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#menuMovil">
+
+                        <i class="bi bi-list fs-5"></i>
+
+                    </button>
+
+                    <div>
+
+                        <h1 class="h5 fw-bold mb-0"
+                            style="color: var(--nexora-navy);">
+
+                            Capital Humano
+
+                        </h1>
+
+                        <small class="text-muted">
+                            Gestión de empleados, asistencias y turnos
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Datos del usuario activo -->
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="text-end d-none d-sm-block">
+
+                        <div class="fw-semibold small"
+                            id="lblNombreUsuario"
+                            style="color: var(--nexora-navy);">
+
+                            Cargando...
+
+                        </div>
+
+                        <div class="d-flex justify-content-end align-items-center gap-2">
+
+                            <span class="badge rounded-pill text-bg-light border"
+                                id="lblRolUsuario">
+                                Rol
+                            </span>
+
+                            <small class="text-muted" id="lblTurnoUsuario">
+                                Turno
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Avatar -->
+
+                    <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
+                        id="avatarIniciales"
+                        style="width: 42px; height: 42px; background-color: var(--nexora-navy);">
+
+                        US
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =========================================
+                 CUERPO DEL MÓDULO
+            ========================================== -->
+
+            <main class="p-3 p-lg-4 flex-grow-1"
+                id="contenidoCapitalHumano"
+                hidden>
+
+                <!-- Alerta general -->
+
+                <div id="alertaCapitalHumano"
+                    class="alert d-none"
+                    role="alert">
+                </div>
+
+
+                <!-- =====================================
+                     SECCIÓN 1: EMPLEADOS
+                ====================================== -->
+
+                <section class="card border-0 shadow-sm rounded-4 mb-4">
+
+                    <!-- Encabezado de empleados -->
+
+                    <div class="card-header bg-white py-3 px-3">
+
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+
+                            <h2 class="h6 fw-bold mb-0"
+                                style="color: var(--nexora-navy);">
+
+                                <i class="bi bi-people me-2 text-teal-accent"></i>
+                                Empleados
+
+                            </h2>
+
+                            <div class="d-flex flex-wrap gap-2">
+
+                                <!-- Buscador de empleados -->
+
+                                <div class="input-group w-auto">
+
+                                    <input type="text"
+                                        class="form-control"
+                                        id="txtBuscarEmpleado"
+                                        placeholder="Buscar empleado..."
+                                        aria-label="Buscar empleado">
+
+                                    <button type="button"
+                                        class="btn btn-nexora"
+                                        id="btnBuscarEmpleado"
+                                        aria-label="Buscar">
+
+                                        <i class="bi bi-search"></i>
+
+                                    </button>
+
+                                    <button type="button"
+                                        class="btn btn-outline-secondary"
+                                        id="btnLimpiarBusqueda"
+                                        aria-label="Limpiar búsqueda">
+
+                                        <i class="bi bi-x-lg"></i>
+
+                                    </button>
+
+                                </div>
+
+                                <!-- Botón agregar empleado -->
+
+                                <button type="button"
+                                    class="btn btn-nexora"
+                                    id="btnAgregarEmpleado"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modalEmpleado">
+
+                                    <i class="bi bi-plus-circle me-1"></i>
+                                    Agregar empleado
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Tabla de empleados -->
+
+                    <div class="table-responsive">
+
+                        <table class="table table-striped table-hover align-middle mb-0 small">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col"
+                                        class="text-white text-nowrap py-3"
+                                        style="background-color: var(--nexora-navy);">
+                                        ID
+                                    </th>
+
+                                    <th scope="col"
+                                        class="text-white text-nowrap py-3"
+                                        style="background-color: var(--nexora-navy);">
+                                        Nombre completo
+                                    </th>
+
+                                    <th scope="col"
+                                        class="text-white text-nowrap py-3"
+                                        style="background-color: var(--nexora-navy);">
+                                        Puesto
+                                    </th>
+
+                                    <th scope="col"
+                                        class="text-white text-nowrap py-3"
+                                        style="background-color: var(--nexora-navy);">
+                                        Turno
+                                    </th>
+
+                                    <th scope="col"
+                                        class="text-white text-nowrap py-3"
+                                        style="background-color: var(--nexora-navy);">
+                                        Fecha de contratación
+                                    </th>
+
+                                    <th scope="col"
+                                        class="text-white text-nowrap py-3"
+                                        style="background-color: var(--nexora-navy);">
+                                        Salario
+                                    </th>
+
+                                    <th scope="col"
+                                        class="text-white text-nowrap py-3"
+                                        style="background-color: var(--nexora-navy);">
+                                        Estado
+                                    </th>
+
+                                    <th scope="col"
+                                        class="text-white text-nowrap py-3"
+                                        style="background-color: var(--nexora-navy);">
+                                        Acción
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <!-- Registros generados desde JavaScript -->
+
+                            <tbody id="tbodyEmpleados">
+
+                                <tr>
+                                    <td colspan="8"
+                                        class="text-center text-muted py-4">
+
+                                        Pendiente de cargar datos
+
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <!-- Pie de tabla y paginación -->
+
+                    <div class="card-footer bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+
+                        <small id="lblInfoEmpleados" class="text-muted">
+                            Mostrando 0 registros
+                        </small>
+
+                        <nav aria-label="Paginación de empleados">
+
+                            <ul class="pagination pagination-sm mb-0"
+                                id="paginacionEmpleados">
+
+                                <!-- Paginación generada desde JavaScript -->
+
+                            </ul>
+
+                        </nav>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =====================================
+                     SECCIONES INFERIORES
+                ====================================== -->
+
+                <div class="row g-4">
+
+
+                    <!-- =================================
+                         SECCIÓN 2: ASISTENCIAS
+                    ================================== -->
+
+                    <div class="col-xl-7">
+
+                        <section class="card border-0 shadow-sm rounded-4 h-100">
+
+                            <div class="card-header bg-white py-3">
+
+                                <h2 class="h6 fw-bold mb-0"
+                                    style="color: var(--nexora-navy);">
+
+                                    <i class="bi bi-stopwatch me-2 text-teal-accent"></i>
+                                    Asistencias
+
+                                </h2>
+
+                            </div>
+
+                            <!-- Tabla de asistencias -->
+
+                            <div class="table-responsive">
+
+                                <table class="table table-striped table-hover align-middle mb-0 small">
+
+                                    <thead>
+
+                                        <tr>
+
+                                            <th scope="col"
+                                                class="text-white text-nowrap py-3"
+                                                style="background-color: var(--nexora-navy);">
+                                                Empleado
+                                            </th>
+
+                                            <th scope="col"
+                                                class="text-white text-nowrap py-3"
+                                                style="background-color: var(--nexora-navy);">
+                                                Fecha
+                                            </th>
+
+                                            <th scope="col"
+                                                class="text-white text-nowrap py-3"
+                                                style="background-color: var(--nexora-navy);">
+                                                Entrada
+                                            </th>
+
+                                            <th scope="col"
+                                                class="text-white text-nowrap py-3"
+                                                style="background-color: var(--nexora-navy);">
+                                                Salida
+                                            </th>
+
+                                            <th scope="col"
+                                                class="text-white text-nowrap py-3"
+                                                style="background-color: var(--nexora-navy);">
+                                                Estado
+                                            </th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <!-- Registros de asistencias -->
+
+                                    <tbody id="tbodyAsistencias">
+
+                                        <tr>
+
+                                            <td colspan="5"
+                                                class="text-center text-muted py-4">
+
+                                                Pendiente de cargar datos
+
+                                            </td>
+
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+
+                    <!-- =================================
+                         SECCIÓN 3: TURNOS
+                    ================================== -->
+
+                    <div class="col-xl-5">
+
+                        <section class="card border-0 shadow-sm rounded-4 h-100">
+
+                            <div class="card-header bg-white py-3">
+
+                                <h2 class="h6 fw-bold mb-0"
+                                    style="color: var(--nexora-navy);">
+
+                                    <i class="bi bi-clock me-2 text-teal-accent"></i>
+                                    Turnos
+
+                                </h2>
+
+                            </div>
+
+                            <!-- Tabla de turnos -->
+
+                            <div class="table-responsive">
+
+                                <table class="table table-striped table-hover align-middle mb-0 small">
+
+                                    <thead>
+
+                                        <tr>
+
+                                            <th scope="col"
+                                                class="text-white text-nowrap py-3"
+                                                style="background-color: var(--nexora-navy);">
+                                                Turno
+                                            </th>
+
+                                            <th scope="col"
+                                                class="text-white text-nowrap py-3"
+                                                style="background-color: var(--nexora-navy);">
+                                                Horario
+                                            </th>
+
+                                            <th scope="col"
+                                                class="text-white text-nowrap py-3"
+                                                style="background-color: var(--nexora-navy);">
+                                                Tolerancia
+                                            </th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <!-- Registros de turnos -->
+
+                                    <tbody id="tbodyTurnos">
+
+                                        <tr>
+
+                                            <td colspan="3"
+                                                class="text-center text-muted py-4">
+
+                                                Pendiente de cargar datos
+
+                                            </td>
+
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         MODAL: AGREGAR, CONSULTAR Y EDITAR EMPLEADO
+    ========================================== -->
+
+    <div class="modal fade"
+        id="modalEmpleado"
+        tabindex="-1"
+        aria-labelledby="tituloModalEmpleado"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+            <div class="modal-content">
+
+                <!-- Encabezado del modal -->
+
+                <div class="modal-header">
+
+                    <h2 class="modal-title h5" id="tituloModalEmpleado">
+                        Agregar empleado
+                    </h2>
+
+                    <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+
+                <!-- Cuerpo del modal -->
+
+                <div class="modal-body">
+
+                    <!-- Alerta del formulario -->
+
+                    <div id="alertaEmpleado"
+                        class="alert d-none"
+                        role="alert">
+                    </div>
+
+                    <form id="formEmpleado">
+
+                        <!-- Identificador del empleado -->
+
+                        <input type="hidden" id="txtIdEmpleado">
+
+                        <div class="row g-3">
+
+                            <!-- Nombre -->
+
+                           <!-- Nombre -->
+
+<div class="col-md-6" id="campotxtNombreEmpleado">
+
+    <label for="txtNombreEmpleado"
+        class="form-label small fw-semibold">
+        Nombre
+    </label>
+
+    <input type="text"
+        class="form-control"
+        id="txtNombreEmpleado"
+        maxlength="45"
+        pattern="\p{L}+(?:[\p{Zs}'\-]\p{L}+)*"
+        title="Ingrese un nombre válido, sin números."
+        required>
+
+</div>
+
+
+                            <!-- Apellido paterno -->
+
+                            <div class="col-md-6" id="campotxtApellidoPaterno">
+
+                                <label for="txtApellidoPaterno"
+                                    class="form-label small fw-semibold">
+                                    Apellido paterno
+                                </label>
+
+                                <input type="text"
+    class="form-control"
+    id="txtApellidoPaterno"
+    maxlength="45"
+    pattern="\p{L}+(?:[\p{Zs}'\-]\p{L}+)*"
+    title="Ingrese un apellido paterno válido, sin números."
+    required>
+
+                            </div>
+
+
+                            <!-- Apellido materno -->
+
+                            <div class="col-md-6" id="campotxtApellidoMaterno">
+
+                                <label for="txtApellidoMaterno"
+                                    class="form-label small fw-semibold">
+                                    Apellido materno
+                                </label>
+
+                                <input type="text"
+    class="form-control"
+    id="txtApellidoMaterno"
+    maxlength="45"
+    pattern="\p{L}+(?:[\p{Zs}'\-]\p{L}+)*"
+    title="Ingrese un apellido materno válido, sin números.">
+
+                            </div>
+
+
+                            <!-- Correo electrónico -->
+
+                            <div class="col-md-6" id="campotxtCorreoEmpleado">
+
+                                <label for="txtCorreoEmpleado"
+                                    class="form-label small fw-semibold">
+                                    Correo electrónico
+                                </label>
+
+                                <input type="email"
+                                    class="form-control"
+                                    id="txtCorreoEmpleado"
+                                    maxlength="45"
+                                    required>
+
+                            </div>
+
+
+                            <!-- Contraseña -->
+
+                            <div class="col-md-6" id="campotxtContrasena">
+
+                                <label for="txtContrasena"
+                                    class="form-label small fw-semibold">
+                                    Contraseña
+                                </label>
+
+                                <input type="password"
+                                    class="form-control"
+                                    id="txtContrasena"
+                                    minlength="8"
+                                    maxlength="45"
+                                    autocomplete="new-password"
+                                    required>
+
+                            </div>
+
+
+                            <!-- Teléfono -->
+
+                            <div class="col-md-6" id="campotxtTelefonoEmpleado">
+
+                                <label for="txtTelefonoEmpleado"
+                                    class="form-label small fw-semibold">
+                                    Teléfono
+                                </label>
+
+                                <input type="tel"
+    class="form-control"
+    id="txtTelefonoEmpleado"
+    minlength="10"
+    maxlength="10"
+    pattern="[0-9]{10}"
+    inputmode="numeric"
+    title="Ingrese un número telefónico de 10 dígitos."
+    required>
+
+                            </div>
+
+
+                            <!-- Fecha de contratación -->
+
+                            <div class="col-md-6" id="campotxtFechaContratacion">
+
+                                <label for="txtFechaContratacion"
+                                    class="form-label small fw-semibold">
+                                    Fecha de contratación
+                                </label>
+
+                                <input type="date"
+                                    class="form-control"
+                                    id="txtFechaContratacion"
+                                    required>
+
+                            </div>
+
+
+                            <!-- Salario -->
+
+                            <div class="col-md-6" id="campotxtSalario">
+
+                                <label for="txtSalario"
+                                    class="form-label small fw-semibold">
+                                    Salario
+                                </label>
+
+                                <input type="number"
+                                    class="form-control"
+                                    id="txtSalario"
+                                    min="0.01"
+                                    step="0.01"
+                                    required>
+
+                            </div>
+
+
+                            <!-- Puesto -->
+
+                            <div class="col-md-6">
+
+                                <label for="cmbPuesto"
+                                    class="form-label small fw-semibold">
+                                    Puesto
+                                </label>
+
+                                <select class="form-select"
+                                    id="cmbPuesto"
+                                    required>
+
+                                    <option value="">Seleccionar...</option>
+
+                                    <!-- Puestos cargados desde la API -->
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Turno -->
+
+                            <div class="col-md-6">
+
+                                <label for="cmbTurno"
+                                    class="form-label small fw-semibold">
+                                    Turno
+                                </label>
+
+                                <select class="form-select"
+                                    id="cmbTurno"
+                                    required>
+
+                                    <option value="">Seleccionar...</option>
+
+                                    <!-- Turnos cargados desde la API -->
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Estado del empleado -->
+
+                            <div class="col-md-6 d-none"
+                                id="campoEstadoEmpleado">
+
+                                <label for="txtEstadoEmpleado"
+                                    class="form-label small fw-semibold">
+                                    Estado
+                                </label>
+
+                                <input type="text"
+                                    class="form-control"
+                                    id="txtEstadoEmpleado"
+                                    readonly>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Botones del modal -->
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                        class="btn btn-light border"
+                        data-bs-dismiss="modal">
+
+                        Cerrar
+
+                    </button>
+
+                    <button type="submit"
+                        form="formEmpleado"
+                        class="btn btn-nexora"
+                        id="btnGuardarEmpleado">
+
+                        Guardar empleado
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         MODAL: CONFIRMAR BAJA DE EMPLEADO
+    ========================================== -->
+
+    <div class="modal fade"
+        id="modalBajaEmpleado"
+        tabindex="-1"
+        aria-labelledby="tituloBajaEmpleado"
+        aria-hidden="true">
+
+        <div class="modal-dialog">
+
+            <div class="modal-content">
+
+                <!-- Encabezado -->
+
+                <div class="modal-header">
+
+                    <h2 class="modal-title h5" id="tituloBajaEmpleado">
+                        Dar de baja empleado
+                    </h2>
+
+                    <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+
+                <!-- Mensaje de confirmación -->
+
+                <div class="modal-body">
+
+                    <div id="alertaBajaEmpleado"
+                        class="alert d-none"
+                        role="alert">
+                    </div>
+
+                    <p>
+
+                        ¿Deseas dar de baja a
+                        <strong id="nombreBajaEmpleado"></strong>?
+
+                    </p>
+
+                    <p class="text-muted small">
+
+                        El registro se conservará con estado INACTIVO.
+
+                    </p>
+
+                    <input type="hidden" id="idBajaEmpleado">
+
+                </div>
+
+
+                <!-- Botones de confirmación -->
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                        class="btn btn-light border"
+                        data-bs-dismiss="modal">
+
+                        Cancelar
+
+                    </button>
+
+                    <button type="button"
+                        class="btn btn-danger"
+                        id="btnConfirmarBaja">
+
+                        Confirmar baja
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<!-- =========================================
+     MODAL: ACCESO DENEGADO
+========================================== -->
+
+<div class="modal fade"
+    id="modalAccesoDenegado"
+    tabindex="-1"
+    aria-labelledby="tituloAccesoDenegado"
+    aria-hidden="true"
+    data-bs-backdrop="static"
+    data-bs-keyboard="false">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content border-0 shadow rounded-4 overflow-hidden">
+
+            <!-- Encabezado -->
+
+            <div class="modal-header text-white"
+                style="background-color: var(--nexora-navy);">
+
+                <h2 class="modal-title h6 fw-bold"
+                    id="tituloAccesoDenegado">
+
+                    <i class="bi bi-shield-lock me-2"></i>
+                    NEXORA ERP | Seguridad
+
+                </h2>
+
+            </div>
+
+            <!-- Cuerpo del modal -->
+
+            <div class="modal-body text-center py-4 px-4">
+
+                <div class="rounded-circle bg-warning-subtle
+                    d-inline-flex align-items-center
+                    justify-content-center mb-3"
+                    style="width: 76px; height: 76px;">
+
+                    <i class="bi bi-shield-exclamation
+                        text-warning"
+                        style="font-size: 38px;">
+                    </i>
+
+                </div>
+
+                <h3 class="h4 fw-bold"
+                    style="color: var(--nexora-navy);">
+
+                    Acceso denegado
+
+                </h3>
+
+                <p class="text-muted mb-2">
+
+                    No tienes los permisos necesarios
+                    para acceder a este módulo del sistema.
+
+                </p>
+
+                <small class="text-muted">
+
+                    Tu sesión permanecerá activa.
+
+                </small>
+
+            </div>
+
+            <!-- Botón de redirección -->
+
+            <div class="modal-footer justify-content-center">
+
+                <button type="button"
+                    class="btn btn-nexora px-4"
+                    id="btnVolverInicio">
+
+                    <i class="bi bi-house-door me-2"></i>
+                    Volver al inicio
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- =========================================
+         ARCHIVOS JAVASCRIPT
+    ========================================== -->
+
+    <!-- Bootstrap 5 JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Funciones generales del sistema -->
+
+    <script src="assets/js/general.js"></script>
+
+
+    <!-- Comprobación visual de acceso al módulo -->
+
+    <!-- En el siguiente paso conectaremos capital_humano.js -->
+
+   <script src="assets/js/capital_humano.js"></script>
+
+  
+     <!--NOTIFICACIONES DEL SISTEMA-->
+
+<div class="toast-container position-fixed top-0 end-0 p-3"
+    id="contenedorNotificaciones"
+    aria-live="polite"
+    aria-atomic="false">
+
+</div>
+
+</body>
+
+</html>
