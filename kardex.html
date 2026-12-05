@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEXORA ERP | Kardex</title>
+
+    <link rel="icon" type="image/png" href="assets/imagenes/icon.png">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Estilos NEXORA -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+
+    <div class="d-flex">
+
+        <!-- =========================================
+             BARRA LATERAL ESCRITORIO
+        ========================================== -->
+
+        <aside class="sidebar d-none d-lg-flex flex-shrink-0">
+
+            <div class="sidebar-header d-flex align-items-center gap-2">
+
+                <img src="assets/imagenes/icon.png"
+                    alt="Logo NEXORA"
+                    width="34"
+                    height="34"
+                    style="object-fit: contain;">
+
+                <span class="brand-title fs-5 fw-bold text-white ms-1">
+                    NEXORA
+                </span>
+
+                <span class="badge-erp ms-1">ERP</span>
+
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="inicio.html" class="sidebar-link">
+                    <i class="bi bi-house-door"></i>
+                    <span>Inicio</span>
+                </a>
+
+                <a href="inventario.html" class="sidebar-link modulo-inventario d-none">
+                    <i class="bi bi-box-seam"></i>
+                    <span>Inventario</span>
+                </a>
+
+                <a href="produccion.html" class="sidebar-link modulo-produccion d-none">
+                    <i class="bi bi-gear-wide-connected"></i>
+                    <span>Producción</span>
+                </a>
+
+                <a href="capital_humano.html" class="sidebar-link modulo-capitalhumano d-none">
+                    <i class="bi bi-people"></i>
+                    <span>Capital Humano</span>
+                </a>
+
+                <a href="kardex.html" class="sidebar-link active modulo-kardex d-none">
+                    <i class="bi bi-journals"></i>
+                    <span>Kardex</span>
+                </a>
+
+                <a href="asistencias.html" class="sidebar-link modulo-asistencias d-none">
+                    <i class="bi bi-stopwatch"></i>
+                    <span>Asistencias</span>
+                </a>
+
+                <a href="proveedores.html" class="sidebar-link modulo-proveedor d-none">
+                    <i class="bi bi-truck"></i>
+                    <span>Proveedores</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <button type="button" class="btn-logout btnCerrarSesion">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Cerrar sesión</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =========================================
+             BARRA LATERAL MOVIL
+        ========================================== -->
+
+        <div class="offcanvas offcanvas-start text-white"
+            tabindex="-1"
+            id="menuMovil"
+            style="background-color: var(--nexora-navy); width: 265px;">
+
+            <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
+
+                <div class="d-flex align-items-center gap-2">
+
+                    <img src="assets/imagenes/icon.png"
+                        alt="Logo NEXORA"
+                        width="30"
+                        height="30"
+                        style="object-fit: contain;">
+
+                    <span class="brand-title fs-5 fw-bold">
+                        NEXORA
+                    </span>
+
+                    <span class="badge-erp">ERP</span>
+
+                </div>
+
+                <button type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="offcanvas"
+                    aria-label="Cerrar">
+                </button>
+
+            </div>
+
+            <div class="offcanvas-body d-flex flex-column p-0">
+
+                <nav class="sidebar-nav">
+
+                    <a href="inicio.html" class="sidebar-link">
+                        <i class="bi bi-house-door"></i>
+                        <span>Inicio</span>
+                    </a>
+
+                    <a href="inventario.html" class="sidebar-link modulo-inventario d-none">
+                        <i class="bi bi-box-seam"></i>
+                        <span>Inventario</span>
+                    </a>
+
+                    <a href="produccion.html" class="sidebar-link modulo-produccion d-none">
+                        <i class="bi bi-gear-wide-connected"></i>
+                        <span>Producción</span>
+                    </a>
+
+                    <a href="capital_humano.html" class="sidebar-link modulo-capitalhumano d-none">
+                        <i class="bi bi-people"></i>
+                        <span>Capital Humano</span>
+                    </a>
+
+                    <a href="kardex.html" class="sidebar-link active modulo-kardex d-none">
+                        <i class="bi bi-journals"></i>
+                        <span>Kardex</span>
+                    </a>
+
+                    <a href="asistencias.html" class="sidebar-link modulo-asistencias d-none">
+                        <i class="bi bi-stopwatch"></i>
+                        <span>Asistencias</span>
+                    </a>
+
+                    <a href="proveedores.html" class="sidebar-link modulo-proveedor d-none">
+                        <i class="bi bi-truck"></i>
+                        <span>Proveedores</span>
+                    </a>
+
+                </nav>
+
+                <div class="sidebar-footer">
+
+                    <button type="button" class="btn-logout btnCerrarSesion">
+                        <i class="bi bi-box-arrow-left"></i>
+                        <span>Cerrar sesión</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================================
+             CONTENIDO PRINCIPAL
+        ========================================== -->
+
+        <div class="flex-grow-1 d-flex flex-column min-vh-100"
+            style="min-width: 0;">
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar d-flex justify-content-between align-items-center">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <button class="btn btn-outline-secondary d-lg-none"
+                        type="button"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#menuMovil">
+
+                        <i class="bi bi-list fs-5"></i>
+
+                    </button>
+
+                    <div>
+
+                        <h1 class="h5 fw-bold mb-0"
+                            style="color: var(--nexora-navy);">
+
+                            Kardex
+
+                        </h1>
+
+                        <small class="text-muted">
+                            Historial de movimientos de inventario
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DATOS DEL USUARIO -->
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="text-end d-none d-sm-block">
+
+                        <div class="fw-semibold small"
+                            id="lblNombreUsuario"
+                            style="color: var(--nexora-navy);">
+
+                            Cargando...
+
+                        </div>
+
+                        <div class="d-flex justify-content-end align-items-center gap-2">
+
+                            <span class="badge rounded-pill text-bg-light border"
+                                id="lblRolUsuario">
+
+                                Rol
+
+                            </span>
+
+                            <small class="text-muted" id="lblTurnoUsuario">
+
+                                Turno
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
+                        id="avatarIniciales"
+                        style="width: 42px; height: 42px; background-color: var(--nexora-navy);">
+
+                        US
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =========================================
+                 CUERPO DEL MODULO KARDEX
+            ========================================== -->
+
+            <main class="p-3 p-lg-4 flex-grow-1"
+                id="contenidoKardex">
+
+                <!-- ALERTAS -->
+
+                <div id="alertaKardex"
+                    class="alert d-none"
+                    role="alert">
+                </div>
+
+
+                <!-- =========================================
+                     RESUMEN DE MOVIMIENTOS
+                ========================================== -->
+
+                <div class="row g-3 mb-4">
+
+                    <!-- TOTAL DE ENTRADAS -->
+
+                    <div class="col-md-4">
+
+                        <section class="card border-0 shadow-sm rounded-3 h-100"
+                            style="border-left: 4px solid #198754 !important;">
+
+                            <div class="card-body">
+
+                                <div class="text-muted small">
+                                    Entradas
+                                </div>
+
+                                <div id="lblTotalEntradas"
+                                    class="h3 fw-bold text-success mb-0">
+
+                                    $0.00
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+
+                    <!-- TOTAL DE SALIDAS -->
+
+                    <div class="col-md-4">
+
+                        <section class="card border-0 shadow-sm rounded-3 h-100"
+                            style="border-left: 4px solid #0d6efd !important;">
+
+                            <div class="card-body">
+
+                                <div class="text-muted small">
+                                    Salidas
+                                </div>
+
+                                <div id="lblTotalSalidas"
+                                    class="h3 fw-bold text-primary mb-0">
+
+                                    $0.00
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+
+                    <!-- TOTAL DE MERMAS -->
+
+                    <div class="col-md-4">
+
+                        <section class="card border-0 shadow-sm rounded-3 h-100"
+                            style="border-left: 4px solid #dc3545 !important;">
+
+                            <div class="card-body">
+
+                                <div class="text-muted small">
+                                    Mermas
+                                </div>
+
+                                <div id="lblTotalMermas"
+                                    class="h3 fw-bold text-danger mb-0">
+
+                                    $0.00
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================================
+                     FILTROS DE BUSQUEDA
+                ========================================== -->
+
+                <section class="card border-0 shadow-sm rounded-4 mb-4">
+
+                    <div class="card-body">
+
+                        <h2 class="h6 fw-bold mb-3"
+                            style="color: var(--nexora-navy);">
+
+                            Filtros de búsqueda
+
+                        </h2>
+
+                        <form id="formFiltrosKardex">
+
+                            <div class="row g-3">
+
+                                <!-- BUSCAR PRODUCTO -->
+
+                                <div class="col-md-6 col-xl-3">
+
+                                    <label for="txtBuscarProducto"
+                                        class="form-label small fw-semibold">
+
+                                        Producto
+
+                                    </label>
+
+                                    <input type="search"
+                                        class="form-control"
+                                        id="txtBuscarProducto"
+                                        maxlength="100"
+                                        placeholder="Buscar producto...">
+
+                                </div>
+
+
+                                <!-- TIPO DE MOVIMIENTO -->
+
+                                <div class="col-md-6 col-xl-3">
+
+                                    <label for="cmbTipoMovimiento"
+                                        class="form-label small fw-semibold">
+
+                                        Movimiento
+
+                                    </label>
+
+                                    <select class="form-select"
+                                        id="cmbTipoMovimiento">
+
+                                        <option value="">Todos</option>
+                                        <option value="ENTRADA">Entrada</option>
+                                        <option value="SALIDA">Salida</option>
+                                        <option value="MERMA">Merma</option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <!-- FECHA INICIAL -->
+
+                                <div class="col-md-6 col-xl-3">
+
+                                    <label for="txtFechaInicio"
+                                        class="form-label small fw-semibold">
+
+                                        Fecha inicial
+
+                                    </label>
+
+                                    <input type="date"
+                                        class="form-control"
+                                        id="txtFechaInicio">
+
+                                </div>
+
+
+                                <!-- FECHA FINAL -->
+
+                                <div class="col-md-6 col-xl-3">
+
+                                    <label for="txtFechaFin"
+                                        class="form-label small fw-semibold">
+
+                                        Fecha final
+
+                                    </label>
+
+                                    <input type="date"
+                                        class="form-control"
+                                        id="txtFechaFin">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- BOTONES DE BUSQUEDA -->
+
+                            <div class="d-flex justify-content-end gap-2 mt-3">
+
+                                <button type="submit"
+                                    class="btn btn-nexora"
+                                    id="btnBuscarKardex">
+
+                                    <i class="bi bi-search me-1"></i>
+                                    Buscar
+
+                                </button>
+
+                                <button type="reset"
+                                    class="btn btn-outline-secondary"
+                                    id="btnLimpiarKardex">
+
+                                    Limpiar
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     MOVIMIENTOS REGISTRADOS
+                ========================================== -->
+
+                <section class="card border-0 shadow-sm rounded-4 mb-4">
+
+                    <div class="card-header bg-white py-3">
+
+                        <h2 class="h6 fw-bold mb-0"
+                            style="color: var(--nexora-navy);">
+
+                            <i class="bi bi-journals me-2 text-teal-accent"></i>
+                            Movimientos registrados
+
+                        </h2>
+
+                    </div>
+
+
+                    <!-- TABLA DE MOVIMIENTOS -->
+
+                    <div class="table-responsive">
+
+                        <table class="table table-striped table-hover align-middle mb-0 small">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col"
+                                        class="text-white text-nowrap py-3"
+                                        style="background-color: var(--nexora-navy);">
+
+                                        Fecha
+
+                                    </th>
+
+                                    <th scope="col"
+                                        class="text-white text-nowrap py-3"
+                                        style="background-color: var(--nexora-navy);">
+
+                                        Producto
+
+                                    </th>
+
+                                    <th scope="col"
+                                        class="text-white text-nowrap py-3"
+                                        style="background-color: var(--nexora-navy);">
+
+                                        Lote
+
+                                    </th>
+
+                                    <th scope="col"
+                                        class="text-white text-nowrap py-3"
+                                        style="background-color: var(--nexora-navy);">
+
+                                        Tipo
+
+                                    </th>
+
+                                    <th scope="col"
+                                        class="text-white text-nowrap py-3"
+                                        style="background-color: var(--nexora-navy);">
+
+                                        Cantidad
+
+                                    </th>
+
+                                    <th scope="col"
+                                        class="text-white text-nowrap py-3"
+                                        style="background-color: var(--nexora-navy);">
+
+                                        Costo total
+
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tbodyKardex">
+
+                                <tr>
+
+                                    <td colspan="6"
+                                        class="text-center text-muted py-4">
+
+                                        Pendiente de cargar datos
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <!-- =========================================
+                         PAGINACION
+                    ========================================== -->
+
+                    <div class="card-footer bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+
+                        <small class="text-muted"
+                            id="lblInfoKardex">
+
+                            Mostrando 0 registros
+
+                        </small>
+
+                        <nav aria-label="Paginación de movimientos">
+
+                            <ul class="pagination pagination-sm mb-0"
+                                id="paginacionKardex">
+
+                            </ul>
+
+                        </nav>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         MODAL ACCESO DENEGADO
+    ========================================== -->
+
+    <div class="modal fade"
+        id="modalAccesoDenegado"
+        tabindex="-1"
+        aria-labelledby="tituloAccesoDenegado"
+        aria-hidden="true"
+        data-bs-backdrop="static"
+        data-bs-keyboard="false">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content border-0 shadow rounded-4 overflow-hidden">
+
+                <div class="modal-header text-white"
+                    style="background-color: var(--nexora-navy);">
+
+                    <h2 class="modal-title h6 fw-bold"
+                        id="tituloAccesoDenegado">
+
+                        <i class="bi bi-shield-lock me-2"></i>
+                        NEXORA ERP | Seguridad
+
+                    </h2>
+
+                </div>
+
+                <div class="modal-body text-center py-4 px-4">
+
+                    <div class="rounded-circle bg-warning-subtle d-inline-flex align-items-center justify-content-center mb-3"
+                        style="width: 76px; height: 76px;">
+
+                        <i class="bi bi-shield-exclamation text-warning"
+                            style="font-size: 38px;">
+                        </i>
+
+                    </div>
+
+                    <h3 class="h4 fw-bold"
+                        style="color: var(--nexora-navy);">
+
+                        Acceso denegado
+
+                    </h3>
+
+                    <p class="text-muted mb-2">
+
+                        No tienes los permisos necesarios
+                        para acceder a este módulo del sistema.
+
+                    </p>
+
+                    <small class="text-muted">
+
+                        Tu sesión permanecerá activa.
+
+                    </small>
+
+                </div>
+
+                <div class="modal-footer justify-content-center">
+
+                    <button type="button"
+                        class="btn btn-nexora px-4"
+                        id="btnVolverInicio">
+
+                        <i class="bi bi-house-door me-2"></i>
+                        Volver al inicio
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         NOTIFICACIONES
+    ========================================== -->
+
+    <div class="toast-container position-fixed top-0 end-0 p-3"
+        id="contenedorNotificaciones"
+        aria-live="polite"
+        aria-atomic="false">
+    </div>
+
+
+    <!-- =========================================
+         ARCHIVOS JAVASCRIPT
+    ========================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="assets/js/general.js"></script>
+
+    <script src="assets/js/kardex.js"></script>
+
+</body>
+
+</html>
