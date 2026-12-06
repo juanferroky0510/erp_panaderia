@@ -27,6 +27,16 @@ if (!validarAccesoModulo(usuario.rol)) {
 
     //Mostrar los datos del usuario en la interfaz
     mostrarDatosUsuario(usuario);
+    
+    // Agregar Movimientos al menú lateral
+agregarModuloMovimientos();
+
+    // Mostrar contenido del módulo Movimientos
+const contenidoMovimientos = document.getElementById("contenidoMovimientos");
+
+if (contenidoMovimientos) {
+    contenidoMovimientos.hidden = false;
+}
 
     //Configurar los botones de Cerrar Sesión (escritorio y móvil)
     const botonesLogout = document.querySelectorAll(".btnCerrarSesion");
@@ -68,6 +78,7 @@ function aplicarPermisosMenu(rol) {
     const rolesPermitidosProveedores = ["administrador", "recursos humanos"];
     const rolesPermitidosKardex = ["administrador", "recursos humanos"];
     const rolesPermitidosAsistencias = ["administrador", "recursos humanos", "almacenista", "panadero"];
+    const rolesPermitidosMovimientos = ["administrador", "almacenista"];
     //se guarda el rol real del usuario
     const rolNormalizado = (rol || "").trim().toLowerCase();
 
@@ -81,6 +92,15 @@ function aplicarPermisosMenu(rol) {
             elemento.remove();
         }
     });
+    
+// Permisos del módulo Movimientos
+document.querySelectorAll(".modulo-movimientos").forEach((elemento) => {
+    if (rolesPermitidosMovimientos.includes(rolNormalizado)) {
+        elemento.classList.remove("d-none");
+    } else {
+        elemento.remove();
+    }
+});
 
     document.querySelectorAll(".modulo-produccion").forEach((elemento) => {
         if (rolesPermitidosProduccion.includes(rolNormalizado)) {
@@ -152,12 +172,17 @@ function validarAccesoModulo(rol) {
     // Permisos de acceso por página
     const permisosPaginas = {
 
-        "capital_humano.html": [
-            "administrador",
-            "recursos humanos"
-        ]
+    "capital_humano.html": [
+        "administrador",
+        "recursos humanos"
+    ],
 
-    };
+    "movimientos.html": [
+        "administrador",
+        "almacenista"
+    ]
+
+};
 
     // Verificar si la página tiene restricciones
     if (permisosPaginas[paginaActual]) {
@@ -218,5 +243,45 @@ function mostrarAccesoDenegado() {
 
     // Mostrar el modal
     modal.show();
+
+}
+
+// AGREGAR MOVIMIENTOS AL MENU LATERAL
+
+function agregarModuloMovimientos() {
+
+    const menus = document.querySelectorAll(".sidebar-nav");
+
+    menus.forEach((menu) => {
+
+        // Evitar enlaces duplicados
+        if (menu.querySelector(".modulo-movimientos")) {
+            return;
+        }
+
+        const enlaceInventario = menu.querySelector(".modulo-inventario");
+
+        if (!enlaceInventario) {
+            return;
+        }
+
+        const enlaceMovimientos = document.createElement("a");
+
+        enlaceMovimientos.href = "movimientos.html";
+
+        enlaceMovimientos.className =
+            "sidebar-link modulo-movimientos d-none";
+
+        enlaceMovimientos.innerHTML = `
+            <i class="bi bi-arrow-left-right"></i>
+            <span>Movimientos</span>
+        `;
+
+        enlaceInventario.insertAdjacentElement(
+            "afterend",
+            enlaceMovimientos
+        );
+
+    });
 
 }
