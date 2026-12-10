@@ -171,34 +171,29 @@ function validarAccesoModulo(rol) {
 
     // Permisos de acceso por página
     const permisosPaginas = {
-
-    "capital_humano.html": [
-        "administrador",
-        "recursos humanos"
-    ],
-
-    "movimientos.html": [
-        "administrador",
-        "almacenista"
-    ]
-
-};
+        "capital_humano.html": [
+            "administrador",
+            "recursos humanos"
+        ],
+        "movimientos.html": [
+            "administrador",
+            "almacenista"
+        ],
+        "produccion.html": [
+            "administrador",
+            "panadero"
+        ]
+    };
 
     // Verificar si la página tiene restricciones
     if (permisosPaginas[paginaActual]) {
-
         // Verificar si el usuario tiene permiso
-        if (!permisosPaginas[paginaActual]
-            .includes(rolNormalizado)) {
-
+        if (!permisosPaginas[paginaActual].includes(rolNormalizado)) {
             return false;
-
         }
-
     }
 
     return true;
-
 }
 
 // MOSTRAR MODAL DE ACCESO DENEGADO

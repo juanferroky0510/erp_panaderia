@@ -51,16 +51,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const resultado = await respuesta.json();
 
-            // Validar bandera devuelta por ApiEstatusModel ("1" = éxito)
-            if (resultado.ban === "1" && resultado.datos) {
-                // Guardar los datos del empleado en sessionStorage
-                sessionStorage.setItem("usuarioERP", JSON.stringify(resultado.datos));
+           // Validar bandera devuelta por ApiEstatusModel ("1" = éxito)
+         if (resultado.ban === "1" && resultado.datos) {
+             // Guardar los datos del empleado en sessionStorage
+             sessionStorage.setItem("usuarioERP", JSON.stringify(resultado.datos));
 
-                mostrarAlerta(resultado.msg || "Acceso concedido. Redirigiendo...", "success");
+             // Guardar el token JWT si viene en la respuesta del login
+             const token = resultado.token || resultado.access_token || resultado.datos.token || resultado.datos.access_token;
+             if (token) {
+                 sessionStorage.setItem("token", token);
+             }
 
-                setTimeout(() => {
-                    window.location.href = "inicio.html";
-                }, 600);
+             mostrarAlerta(resultado.msg || "Acceso concedido. Redirigiendo...", "success");
+
+             setTimeout(() => {
+                 window.location.href = "inicio.html";
+             }, 600);
             } else {
                 mostrarAlerta(resultado.msg || "Credenciales incorrectas o usuario dado de baja.", "danger");
                 cambiarEstadoCarga(false);

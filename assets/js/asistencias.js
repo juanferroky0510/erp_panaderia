@@ -2,43 +2,57 @@ const API_BASE_ASISTENCIAS = "http://127.0.0.1:5000/api/capital-humano/asistenci
 
 let usuarioActual = null;
 
+function obtenerHeadersAuth() {
+    const token =
+        sessionStorage.getItem("token") ||
+        sessionStorage.getItem("access_token") ||
+        localStorage.getItem("token") ||
+        usuarioActual?.token ||
+        usuarioActual?.access_token ||
+        "";
+
+    return {
+        "Content-Type": "application/json",
+        ...(token ? { "Authorization": `Bearer ${token}` } : {})
+    };
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-
     // 1. Verificar sesión activa en sessionStorage
-const datosGuardados = sessionStorage.getItem("usuarioERP");
+    const datosGuardados = sessionStorage.getItem("usuarioERP");
 
-if (!datosGuardados) {
-    window.location.href = "index.html";
-    return;
-}
+    if (!datosGuardados) {
+        window.location.href = "index.html";
+        return;
+    }
 
-usuarioActual = JSON.parse(datosGuardados);
+    usuarioActual = JSON.parse(datosGuardados);
 
-// 2. Validar rol autorizado para el módulo de Asistencias
-const rolesPermitidos = [
-    "administrador",
-    "recursos humanos",
-    "almacenista",
-    "panadero"
-];
+    // 2. Validar rol autorizado para el módulo de Asistencias
+    const rolesPermitidos = [
+        "administrador",
+        "recursos humanos",
+        "almacenista",
+        "panadero"
+    ];
 
-const rolUsuario = (usuarioActual.rol || "").trim().toLowerCase();
+    const rolUsuario = (usuarioActual.rol || "").trim().toLowerCase();
 
-if (!rolesPermitidos.includes(rolUsuario)) {
-    window.location.href = "inicio.html";
-    return;
-}
+    if (!rolesPermitidos.includes(rolUsuario)) {
+        window.location.href = "inicio.html";
+        return;
+    }
 
-// 3. Mostrar información del empleado en el reloj checador
-document.getElementById("lblEmpleadoCard").textContent =
-    usuarioActual.nombreCompleto || "Empleado";
+    // 3. Mostrar información del empleado en el reloj checador
+    document.getElementById("lblEmpleadoCard").textContent =
+        usuarioActual.nombreCompleto || "Empleado";
 
-document.getElementById("lblInfoPuestoTurno").textContent =
-    `${usuarioActual.rol || "Sin puesto"} • ${usuarioActual.nombreTurno || "Sin turno"}`;
+    document.getElementById("lblInfoPuestoTurno").textContent =
+        `${usuarioActual.rol || "Sin puesto"} • ${usuarioActual.nombreTurno || "Sin turno"}`;
 
-// 4. Iniciar reloj en tiempo real
-actualizarReloj();
-setInterval(actualizarReloj, 1000);
+    // 4. Iniciar reloj en tiempo real
+    actualizarReloj();
+    setInterval(actualizarReloj, 1000);
 
     // 6. Contador de caracteres para observaciones (máx. 100 en BD)
     const txtObservaciones = document.getElementById("txtObservaciones");
@@ -58,7 +72,10 @@ setInterval(actualizarReloj, 1000);
 // ==========================================
 async function consultarEstadoHoy() {
     try {
-        const resp = await fetch(`${API_BASE_ASISTENCIAS}/estado/${usuarioActual.idEmpleado}`);
+        const resp = await fetch(`${API_BASE_ASISTENCIAS}/estado/${usuarioActual.idEmpleado}`, {
+            method: "GET",
+            headers: obtenerHeadersAuth()
+        });
         const resultado = await resp.json();
 
         if (resultado.ban === "1" && resultado.datos) {
@@ -87,7 +104,7 @@ async function registrarAsistencia(e) {
     try {
         const resp = await fetch(`${API_BASE_ASISTENCIAS}/registrar`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: obtenerHeadersAuth(),
             body: JSON.stringify({
                 idEmpleado: usuarioActual.idEmpleado,
                 observaciones: observaciones
@@ -103,7 +120,6 @@ async function registrarAsistencia(e) {
             const esEntrada = resultado.datos.estadoAsistencia === "TRABAJANDO";
             mostrarAlerta(resultado.msg, esEntrada ? "success" : "info");
 
-            // Refrescar tarjetas y botón con los nuevos datos
             await consultarEstadoHoy();
         } else {
             mostrarAlerta(resultado.msg || "No se pudo registrar la asistencia.", "danger");
@@ -129,7 +145,6 @@ function actualizarInterfazEstado(datos) {
 
     document.getElementById("spinnerAsistencia").classList.add("d-none");
 
-    // Pintar horas
     document.getElementById("lblHoraEntrada").textContent = datos.horaEntrada
         ? datos.horaEntrada.split(" ")[1]
         : "--:--";
